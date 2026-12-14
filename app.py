@@ -27,3 +27,18 @@ def xem_gio_hang():
             print(f"{ten} | Số lượng: {so_luong} | Thành tiền: {thanh_tien}")
 
     return tong_tien
+    def them_vao_gio(ma_mon, so_luong):
+    for m in mon:
+        if m["ma"] == ma_mon:
+            if so_luong <= 0:
+                return False
+
+            tong_sl = gio_hang.get(ma_mon, 0) + so_luong
+
+            if tong_sl > m["con_lai"]:
+                return False
+
+            gio_hang[ma_mon] = tong_sl
+            return True
+
+    return False
